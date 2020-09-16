@@ -18,7 +18,7 @@ Entrypoints consists out of two main parts, the Gateway and the input specific E
 The Gateway is the central server taking care that the incoming streams are hosted as web-radio streams to the Roon Core. One such Gateway in the network can serve multiple Entrypoint extensions.
 
 ### Entrypoint Extensions
-An Entrypoint extension takes the audio from a device and sends it as a FLAC stream (lossless) to the Gateway. The currently supported input devices are soundcards (ALSA) and optical USB drives. Multiple devices in the network can act as an Entrypoint, allowing e.g. the input from multiple turntables set up throughout the house.
+An Entrypoint extension takes the audio from a device and sends it as a FLAC stream (lossless) to the Gateway. The currently supported input devices are soundcards (ALSA) and optical USB drives. Multiple devices in the network can act as an Entrypoint, allowing e.g. the input from multiple turntables set up throughout the house being streamed to all zones.
 
 ## Installation and Setup
-The introduction video shows how to install and setup the Entrypoints system.
+The [Introduction Video](https://youtu.be/s1dF0HL7EvQ) shows how to install and setup the Entrypoints system.
