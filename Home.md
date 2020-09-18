@@ -22,5 +22,11 @@ The Gateway is the central server taking care that the incoming streams are host
 ### Entrypoint Extensions
 An Entrypoint extension takes the audio from a device and sends it as a FLAC stream (lossless) to the Gateway. The currently supported input devices are soundcards (ALSA) and optical USB drives. Multiple devices in the network can act as an Entrypoint, allowing e.g. the input from multiple turntables set up throughout the house being streamed to all zones.
 
+#### Audio Entrypoint
+The Audio Entrypoint gets music via the analog or digital input of a soundcard (using ALSA sound drivers). This can be the soundcard of a Linux PC or an audio input HAT on a Raspberry Pi (e.g. HIFIBERRY DIGI+ I/O for digital or HIFIBERRY DAC+ ADC for analog). For lossless digital input it is important that the Sampling setting of the extension matches that of the incoming digital signal (currently only 44.1 and 48 kHz, 16 bits are supported).
+
+#### CD Entrypoint
+The CD Entrypoint gets music via a connected USB optical drive. If this optical drive is the only available in the system then the default `/dev/cdrom` device is probably right.
+
 ## Installation and Setup
 The [Introduction Video](https://youtu.be/s1dF0HL7EvQ) shows how to install and setup the Entrypoints system.
