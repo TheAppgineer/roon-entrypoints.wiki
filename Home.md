@@ -12,7 +12,15 @@ The only way to get music into Roon that isn't file based is via a web-radio str
 > ℹ️ This method was already used by the CD Player extension. Entrypoints is the replacement for this.
 
 ## The Building Blocks
-Entrypoints consists out of two main parts, the Gateway and the input specific Entrypoint extensions.
+Entrypoints consists out of two main parts, the Gateway and the input specific Entrypoint extensions. There should be one Gateway in the system and there can be multiple Entrypoints. You can see this architecture as a mirror of the Roon architecture, Core vs Gateway and Endpoint vs Entrypoint.
+
+<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/roon-mirror.png" alt="Mirroring architectures" width="700px"/>
+
+An example setup is shown below, Entrypoint extensions should run on the device that has the physical connection to the input device. The Gateway can be on any device that can run Docker based extensions, e.g. a (non-ROCK) Linux system running the Roon core.
+
+<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/device-setup.png" alt="Example setup" width="700px"/>
+
+Like any Roon extension, Entrypoint extensions are setup via &#9776;&rightarrow;Settings&rightarrow;Extensions in the Roon Remote.
 
 <img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/extensions.png" alt="Entrypoint extensions" width="700px"/>
 
