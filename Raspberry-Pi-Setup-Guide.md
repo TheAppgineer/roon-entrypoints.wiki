@@ -1,0 +1,77 @@
+This page describes how to setup Entrypoints on a Raspberry Pi. The DietPi distribution will be used as the OS, from which the Roon Extension Manager is installed, that is then used to install the Entrypoints. Let's get right to it.
+
+### Required Parts
+#### General
+* Raspberry PI 2 or later
+* Micro SD card (4 GB or greater)
+
+#### For Audio Entrypoint
+* Analog or digital input HAT, having ALSA drivers (e.g. HiFiBerry Digi+ I/O for digital or HiFiBerry DAC+ ADC for analog)
+
+#### For CD Entrypoint
+* CD-ROM or DVD-ROM drive, can be a USB, IDE or SATA type (hereafter called optical drive)
+* IDE/SATA to USB converter (only if the drive isn’t USB)
+
+### Step 1: Install DietPi
+* Download and Install [Balena Etcher](https://www.balena.io/etcher/), it is available for Windows, Mac and Linux
+* Download the [DietPi for Raspberry Pi image](https://dietpi.com/downloads/images/DietPi_RPi-ARMv6-Buster.7z) and extract the `DietPi_vx.xx.img` file
+* Start Etcher, select the DietPi image file, select your SD card as target, and Flash!
+* Plug the SD card into your Raspberry Pi and turn it on
+
+> ℹ️ The official DietPi installation guide can be found [here](https://dietpi.com/phpbb/viewtopic.php?p=9#p9)
+
+### Step 2: Connect to the Pi
+* Download and Install [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html), it is available for Windows and Linux
+* Get the IP address of the Raspberry Pi via your router or other tool
+* Setup an ssh connection in PuTTY, use the IP address you found in the previous step, set other settings as in screenshot and select Open
+<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/putty.png" alt="PuTTY setup" width="400px"/>
+
+* Wait till the scrolling messages stop and you are asked to log in
+
+### Step 3: Install the Extension Manager and Docker
+* Login with the username `root` and the password `dietpi`
+* Follow further instructions till you reach the software menu
+* Select the 'Software Optimized' category, move down the list and select the Extension Manager (86) in the 'Media Systems' group (select by pressing space-bar), move down further and also select Docker (162) in the 'System Security' group'.
+* Press Tab to highlight `OK` and press Enter to go back to the previous menu
+* Move down to the Install option and press Enter
+* After the installation is finished you select `OK` to reboot
+
+### Step 4: Install the Entrypoint Gateway extension
+TODO
+<br>
+> ℹ️ Step 5 and 6 are only required if you want to use the Audio Entrypoint
+
+### Step 5: Select the audio input HAT in DietPi
+TODO
+### Step 6: Install the Audio Entrypoint extension
+TODO
+<br>
+> ℹ️ Step 7 and 8 are only required if you want to use the CD Entrypoint
+
+### Step 7: Connect the optical drive to the Raspberry Pi
+Now we have to determine some drive properties that are required during the installation of the extension (step 8). Login to DietPi and connect the USB lead (using any optional adapter) of the optical drive to a USB port of the Raspberry Pi.
+
+#### Get the Optical Drive Path
+Enter the command `dmesg` and search for the drive identifier somewhere at the end of the command output. There should be a line that contains "Attached scsi CD-ROM" followed by the identifier we are looking fore. Below is some example output and for this case the identifier is `sr0`.
+
+Example output:
+```
+[ 536.436467] usb-storage 1-1.5:2.0: USB Mass Storage device detected
+[ 536.446432] scsi host0: usb-storage 1-1.5:2.0
+[ 537.594871] scsi 0:0:0:0: Attached scsi generic sg0 type 5
+[ 537.616164] sr 0:0:0:0: [sr0] scsi3-mmc drive: 32x/32x writer cd/rw xa/form2 cdda tray
+[ 537.616173] cdrom: Uniform CD-ROM driver Revision: 3.20
+[ 537.616506] sr 0:0:0:0: Attached scsi CD-ROM sr0
+```
+
+Now **write down your Optical Drive Path**, this is constructed as follows:
+
+    /dev/<identifier>
+
+Replace the `<identifier>` part with the identifier you found in the `dmesg` output. So the drive path for the example output is `/dev/sr0`.
+
+#### Get the cdrom group ID
+Next step is to get the `cdrom` group ID on the Raspberry Pi, you get this by entering the `getent group cdrom` command. <br>**Write down the number that is at the end of the output line** between the colons (probably 24).
+
+### Step 8: Install the CD Entrypoint extension
+TODO
