@@ -37,4 +37,6 @@ The Audio Entrypoint gets music via the analog or digital input of a soundcard (
 The CD Entrypoint gets music via a connected USB optical drive. If this optical drive is the only available in the system then the default `/dev/cdrom` device is probably right.
 
 ## Installation and Setup
-The [Introduction Video](https://youtu.be/s1dF0HL7EvQ) shows how to install and setup the Entrypoints system.
+Detailed instructions for the Raspberry Pi can be found in the [Raspberry Pi Installation Guide](https://github.com/TheAppgineer/roon-entrypoints/wiki/Raspberry-Pi-Installation-Guide)
+
+The [Introduction Video](https://youtu.be/s1dF0HL7EvQ) shows how to install and setup the Entrypoints system via the [Extension Manager](https://github.com/TheAppgineer/roon-extension-manager/wiki).
