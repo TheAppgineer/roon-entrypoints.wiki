@@ -1,4 +1,4 @@
-This page describes how to setup Entrypoints on a Raspberry Pi. The DietPi distribution will be used as the OS, from which the Roon Extension Manager is installed, that is then used to install the Entrypoints. Let's get right to it.
+This page describes how to setup Entrypoints on a Raspberry Pi. DietPi is the OS of choice, from which the Roon Extension Manager is installed, that is then used to install the Entrypoints. Let's get right to it.
 
 ### Required Parts
 #### General
@@ -9,7 +9,7 @@ This page describes how to setup Entrypoints on a Raspberry Pi. The DietPi distr
 * Analog or digital input HAT, having ALSA drivers (e.g. HiFiBerry Digi+ I/O for digital or HiFiBerry DAC+ ADC for analog)
 
 #### For CD Entrypoint
-* CD-ROM or DVD-ROM drive, can be a USB, IDE or SATA type (hereafter called optical drive)
+* CD-ROM, DVD-ROM or BD-ROM drive, can be a USB, IDE or SATA type (hereafter called optical drive)
 * IDE/SATA to USB converter (only if the drive isn’t USB)
 
 ### Step 1: Install DietPi
@@ -36,16 +36,34 @@ This page describes how to setup Entrypoints on a Raspberry Pi. The DietPi distr
 * Move down to the Install option and press Enter
 * After the installation is finished you select `OK` to reboot
 
+> ℹ️ After the reboot the Extension Manager should be accessible from the hamburger menu of your Roon Remote: ☰→Settings→Extensions
+
+> ℹ️ Entrypoints are installed from the Entrypoints category of the Extension manager
+
 ### Step 4: Install the Entrypoint Gateway extension
-TODO
+* Open the Settings dialog of the Extension Manager
+* Select the Entrypoint Gateway from the Entrypoints category
+* Open the Docker Install Options and set the Time Zone, get your time zone from the `TZ database name` column in [this list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
+* Perform the Install action
+> ℹ️ There is only one Entrypoint Gateway required in the local network
 <br>
+
 > ℹ️ Step 5 and 6 are only required if you want to use the Audio Entrypoint
 
 ### Step 5: Select the audio input HAT in DietPi
-TODO
+* Run the `dietpi-config` application via the PuTTY console
+* Select Audio Options
+* Select Soundcard
+* Select your soundcard (input HAT) from the list
+* Press `Tab` and select the &lt;Back&gt; option
+* Press `Tab` and select the &lt;Exit&gt; option and confirm with &lt;Ok&gt;
+
 ### Step 6: Install the Audio Entrypoint extension
-TODO
+* Open the Settings dialog of the Extension Manager
+* Select the Audio Entrypoint from the Entrypoints category
+* Perform the Install action
 <br>
+
 > ℹ️ Step 7 and 8 are only required if you want to use the CD Entrypoint
 
 ### Step 7: Connect the optical drive to the Raspberry Pi
@@ -74,4 +92,7 @@ Replace the `<identifier>` part with the identifier you found in the `dmesg` out
 Next step is to get the `cdrom` group ID on the Raspberry Pi, you get this by entering the `getent group cdrom` command. <br>**Write down the number that is at the end of the output line** between the colons (probably 24).
 
 ### Step 8: Install the CD Entrypoint extension
-TODO
+* Open the Settings dialog of the Extension Manager
+* Select the CD Entrypoint from the Entrypoints category
+* Open the Docker Install Options and set the cdrom group ID and Optical Drive Path as determined in Step 7 (defaults are probably correct)
+* Perform the Install action
