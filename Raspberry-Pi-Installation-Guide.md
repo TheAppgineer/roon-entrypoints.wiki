@@ -1,5 +1,17 @@
 This page describes how to setup Entrypoints on a Raspberry Pi. DietPi is the OS of choice, from which the Roon Extension Manager is installed, that is then used to install the Entrypoints. Let's get right to it.
 
+[Required Parts](#required-parts)<br>
+[Step 1: Install DietPi](#step-1-install-dietpi)<br>
+[Step 2: Connect to the Pi](#step-2-connect-to-the-pi)<br>
+[Step 3: Install the Extension Manager and Docker](#step-3-install-the-extension-manager-and-docker)<br>
+[Step 4: Install the Entrypoint Gateway extension](#step-4-install-the-entrypoint-gateway-extension)<br>
+[Step 5: Select the audio input HAT in DietPi](#step-5-select-the-audio-input-hat-in-dietpi)<br>
+[Step 6: Install the Audio Entrypoint extension](#step-6-install-the-audio-entrypoint-extension)<br>
+[Step 7: Enable Bluetooth in DietPi](#step-7-enable-bluetooth-in-dietpi)<br>
+[Step 8: Install the BT Entrypoint extension](#step-8-install-the-bt-entrypoint-extension)<br>
+[Step 9: Connect the optical drive to the Raspberry Pi](#step-9-connect-the-optical-drive-to-the-raspberry-pi)<br>
+[Step 10: Install the CD Entrypoint extension](#step-10-install-the-cd-entrypoint-extension)
+
 ### Required Parts
 #### General
 * Raspberry PI 2 or later
@@ -7,6 +19,11 @@ This page describes how to setup Entrypoints on a Raspberry Pi. DietPi is the OS
 
 #### For Audio Entrypoint
 * Analog or digital input HAT, having ALSA drivers (e.g. HiFiBerry Digi+ I/O for digital or HiFiBerry DAC+ ADC for analog)
+
+#### For BT Entrypoint
+* Raspberry Pi with onboard Bluetooth (3B or later)
+
+> ℹ️ A USB Bluetooth dongle might work but this hasn't been tested
 
 #### For CD Entrypoint
 * CD-ROM, DVD-ROM or BD-ROM drive, can be a USB, IDE or SATA type (hereafter called optical drive)
@@ -38,7 +55,7 @@ This page describes how to setup Entrypoints on a Raspberry Pi. DietPi is the OS
 
 > ℹ️ After the reboot the Extension Manager should be accessible from the hamburger menu of your Roon Remote: ☰→Settings→Extensions
 
-> ℹ️ Entrypoints are installed from the Entrypoints category of the Extension manager
+> ℹ️ Entrypoints are installed from the Entrypoints category of the Extension Manager
 
 ### Step 4: Install the Entrypoint Gateway extension
 * Open the Settings dialog of the Extension Manager
@@ -64,9 +81,25 @@ This page describes how to setup Entrypoints on a Raspberry Pi. DietPi is the OS
 * Perform the Install action
 <br>
 
-> ℹ️ Step 7 and 8 are only required if you want to use the CD Entrypoint
+> ℹ️ Step 7 and 8 are only required if you want to use the BT Entrypoint
 
-### Step 7: Connect the optical drive to the Raspberry Pi
+### Step 7: Enable Bluetooth in DietPi
+* Run the `dietpi-config` application via the PuTTY console
+* Select Advanced Options
+* Select Bluetooth if it is marked [off]
+* Press `Tab` and select the &lt;Back&gt; option
+* Press `Tab` and select the &lt;Exit&gt; option and confirm with &lt;Ok&gt;
+* Back at the PuTTY console enter the command: `systemctl mask bluetooth`
+
+### Step 8: Install the BT Entrypoint extension
+* Open the Settings dialog of the Extension Manager
+* Select the BT Entrypoint from the Entrypoints category
+* Perform the Install action
+<br>
+
+> ℹ️ Step 9 and 10 are only required if you want to use the CD Entrypoint
+
+### Step 9: Connect the optical drive to the Raspberry Pi
 Now we have to determine some drive properties that are required during the installation of the extension (step 8). Login to DietPi and connect the USB lead (using any optional adapter) of the optical drive to a USB port of the Raspberry Pi.
 
 #### Get the Optical Drive Path
@@ -91,7 +124,7 @@ Replace the `<identifier>` part with the identifier you found in the `dmesg` out
 #### Get the cdrom group ID
 Next step is to get the `cdrom` group ID on the Raspberry Pi, you get this by entering the `getent group cdrom` command. <br>**Write down the number that is at the end of the output line** between the colons (probably 24).
 
-### Step 8: Install the CD Entrypoint extension
+### Step 10: Install the CD Entrypoint extension
 * Open the Settings dialog of the Extension Manager
 * Select the CD Entrypoint from the Entrypoints category
 * Open the Docker Install Options and set the cdrom group ID and Optical Drive Path as determined in Step 7 (defaults are probably correct)
