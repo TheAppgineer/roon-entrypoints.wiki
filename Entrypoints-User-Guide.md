@@ -1,6 +1,7 @@
 This page describes the setup and usage of the different parts of the Entrypoints system. It assumes that the Entrypoint extensions have already been installed, refer to the Install Guide if this isn't the case yet.
 
 > ℹ️ Extensions can be accessed via the hamburger menu of your Roon Remote: ☰→Settings→Extensions
+<br>
 
 ### Entrypoint Gateway
 There should be one Gateway running in the local network, it provides the different audio streams to the Roon Core.
@@ -23,7 +24,7 @@ The streams currently playing in the network can be viewed by clicking the link 
 
 <img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/station-url.png" alt="Station URL" width="500px"/>
 
-* Open the Settings again and select Start from the Broadcast pulldown
+* Open the Settings again and select Start from the Broadcast pulldown (CD Entrypoint only)
 * Go to My Live Radio via the hamburger menu of your Roon Remote: ☰→My Live Radio
 * Select ADD STATION
 * Select Add Station URL
@@ -36,6 +37,7 @@ The streams currently playing in the network can be viewed by clicking the link 
 <br>
 
 > ℹ️ If Roon reports that a radio station at this URL could not be found then it might be necessary to supply the Entrypoint with an input signal.
+<br>
 
 ### Audio Entrypoint Usage
 
@@ -46,6 +48,24 @@ The streams currently playing in the network can be viewed by clicking the link 
 <br>
 
 > ℹ️ For digital inputs it is important that the Sampling setting of the extension matches that of the incoming signal (44.1 and 48 kHz are supported), as no sample rate conversion is taking place. The word length of a incoming signal can be 16 or 24 bits, but 24 bits samples will be truncated to 16 bits.
+<br>
+
+### BT entrypoint Usage
+
+> ℹ️ The BT Entrypoint advertises itself as a Bluetooth speaker, you connect your phone to it like you do with any other Bluetooth speaker
+<br>
+
+* Connect your phone, tablet or laptop (i.e. the Input Device) to the BT Entrypoint device
+<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/bt-entrypoint-device.png" alt="Bluetooth device selection" width="300px"/>
+
+* Open the Settings of the BT Entrypoint
+* Select the Input Device from the dropdown list
+<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/bt-entrypoint-settings.png" alt="BT Entrypoint settings" width="400px"/>
+
+* Go find something to play on the Input Device
+
+<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/bt-entrypoint-status.png" alt="BT Entrypoint status" width="420px"/>
+<br>
 
 ### CD Entrypoint Usage
 
