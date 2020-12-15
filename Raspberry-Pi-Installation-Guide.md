@@ -90,6 +90,7 @@ This page describes how to setup Entrypoints on a Raspberry Pi. DietPi is the OS
 * Press `Tab` and select the &lt;Back&gt; option
 * Press `Tab` and select the &lt;Exit&gt; option and confirm with &lt;Ok&gt;
 * Back at the PuTTY console enter the command: `systemctl mask bluetooth`
+* To reboot the Pi enter the command: `reboot`
 
 ### Step 8: Install the BT Entrypoint extension
 * Open the Settings dialog of the Extension Manager
