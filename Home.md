@@ -2,9 +2,9 @@
 
 Entrypoints is a collection of Roon extensions that act as an input to your Roon system. Music from input devices like turntables, cd players and phones can be streamed to Roon zones and can use the Roon specific features like DSP.
 
-> ℹ️ Entrypoints are Docker based extensions. They require the [Extension Manager](https://github.com/TheAppgineer/roon-extension-manager/wiki) and Docker, both running on a Linux host.
+> ℹ️ Entrypoints are Docker based extensions, they require the [Extension Manager](https://github.com/TheAppgineer/roon-extension-manager/wiki) running on a Linux host.
 
-> 💡 The recommended / easiest / cheapest way to set this up is by using a Raspberry Pi with an input HAT, running [DietPi](https://dietpi.com/).
+> 💡 The recommended / easiest / cheapest way to set this up is by using a Raspberry Pi, running [DietPi](https://dietpi.com/).
 
 ## Getting Music Into Roon
 The only way to get music into Roon that isn't file based is via a web-radio stream (called Live Radio in Roon). The web-radio stream is hosted in the local network and can be played back on the different network devices. A disadvantage of this method is that the latency is in the seconds range, meaning that it can't be used to stream the audio of a video, as it will get way out of sync.
@@ -28,7 +28,7 @@ Like any Roon extension, Entrypoint extensions are setup via &#9776;&rightarrow;
 The Gateway is the central server taking care that the incoming streams are hosted as web-radio streams to the Roon Core. One such Gateway in the network can serve multiple Entrypoint extensions.
 
 ### Entrypoint Extensions
-An Entrypoint extension takes the audio from a device and sends it as a FLAC stream (lossless) to the Gateway. The currently supported input devices are soundcards (ALSA) and optical USB drives. Multiple devices in the network can act as an Entrypoint, allowing e.g. the input from multiple turntables set up throughout the house being streamed to all zones.
+An Entrypoint extension takes the audio from a device and sends it as a FLAC stream (lossless) to the Gateway. The currently supported input devices are soundcards (ALSA), optical USB drives, Bluetooth and Spotify Connect. Multiple devices in the network can act as an Entrypoint, allowing e.g. the input from multiple turntables, set up throughout the house, being streamed to all zones.
 
 #### Audio Entrypoint
 The Audio Entrypoint gets music via the analog or digital input of a soundcard (using ALSA sound drivers). This can be the soundcard of a Linux PC or an audio input HAT on a Raspberry Pi (e.g. HiFiBerry DIGI+I/O for digital or HiFiBerry DAC+ADC for analog).
@@ -37,7 +37,10 @@ The Audio Entrypoint gets music via the analog or digital input of a soundcard (
 The BT Entrypoint gets music from a phone, tablet or laptop via a Bluetooth connection. This provides an easy way to play music brought in by family and friends on your Roon system. From the connected devices you select the one that has "the floor" via the BT Entrypoint Settings in Roon.
 
 #### CD Entrypoint
-The CD Entrypoint gets music via a connected USB optical drive. If this optical drive is the only available in the system then the default `/dev/cdrom` device is probably right.
+The CD Entrypoint gets music via a connected USB optical drive.
+
+#### Librespot Entrypoint
+The Librespot Entrypoint gets music via Spotify Connect.
 
 ## Installation and Setup
 Detailed installation instructions for the Raspberry Pi can be found in the [Raspberry Pi Installation Guide](https://github.com/TheAppgineer/roon-entrypoints/wiki/Raspberry-Pi-Installation-Guide).
