@@ -75,3 +75,10 @@ The streams currently playing in the network can be viewed by clicking the link 
 * Use the controls available in Broadcast to change track during playback
 
 <img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/cd-control.png" alt="CD control" width="200px"/>
+
+### Librespot Entrypoint Usage
+
+<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/librespot-entrypoint-status.png" alt="Librespot Entrypoint status"/>
+
+* Open the Settings of the Librespot Entrypoint
+* Setup the Zone, Station Name and Profile (only provided if there are multiple) if you want to make use of the Auto Control feature
