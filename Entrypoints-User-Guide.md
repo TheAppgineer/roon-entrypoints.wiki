@@ -60,7 +60,7 @@ The streams currently playing in the network can be viewed by clicking the link 
 
 * Open the Settings of the BT Entrypoint
 * Select the Input Device from the dropdown list
-<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/bt-entrypoint-settings.png" alt="BT Entrypoint settings" width="400px"/>
+<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/bt-entrypoint-settings.png" alt="BT Entrypoint settings" width="500px"/>
 
 * Go find something to play on the Input Device
 
@@ -78,7 +78,7 @@ The streams currently playing in the network can be viewed by clicking the link 
 
 ### Librespot Entrypoint Usage
 
-<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/librespot-entrypoint-status.png" alt="Librespot Entrypoint status"/>
+<img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/entrypoint-librespot-settings.png" alt="Librespot Entrypoint status" width="500px"/>
 
 * Open the Settings of the Librespot Entrypoint
 * Setup the Zone, Station Name and Profile (only provided if there are multiple) if you want to make use of the Auto Control feature
