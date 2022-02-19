@@ -10,11 +10,12 @@ This page describes how to setup Entrypoints on a Raspberry Pi. DietPi is the OS
 [Step 7: Enable Bluetooth in DietPi](#step-7-enable-bluetooth-in-dietpi)<br>
 [Step 8: Install the BT Entrypoint extension](#step-8-install-the-bt-entrypoint-extension)<br>
 [Step 9: Connect the optical drive to the Raspberry Pi](#step-9-connect-the-optical-drive-to-the-raspberry-pi)<br>
-[Step 10: Install the CD Entrypoint extension](#step-10-install-the-cd-entrypoint-extension)
+[Step 10: Install the CD Entrypoint extension](#step-10-install-the-cd-entrypoint-extension)<br>
+[Step 11: Install the Librespot Entrypoint extension](#step-11-install-the-librespot-entrypoint-extension)
 
 ### Required Parts
 #### General
-* Raspberry PI 2 or later
+* Raspberry Pi 2, 3, 4 or Zero 2 W. The original Pi 1 and Zero W are not supported!
 * Micro SD card (4 GB or greater)
 
 #### For Audio Entrypoint
@@ -28,6 +29,9 @@ This page describes how to setup Entrypoints on a Raspberry Pi. DietPi is the OS
 #### For CD Entrypoint
 * CD-ROM, DVD-ROM or BD-ROM drive, can be a USB, IDE or SATA type (hereafter called optical drive)
 * IDE/SATA to USB converter (only if the drive isn’t USB)
+
+#### For Librespot Entrypoint
+There are no additional parts required for the Librespot Entrypoint
 
 ### Step 1: Install DietPi
 * Download and Install [Balena Etcher](https://www.balena.io/etcher/), it is available for Windows, Mac and Linux
@@ -104,6 +108,8 @@ This page describes how to setup Entrypoints on a Raspberry Pi. DietPi is the OS
 Now we have to determine some drive properties that are required during the installation of the extension (step 8). Login to DietPi and connect the USB lead (using any optional adapter) of the optical drive to a USB port of the Raspberry Pi.
 
 #### Get the Optical Drive Path
+> ℹ️ If there is only one optical drive available in the system then the default `/dev/cdrom` device is probably right
+
 Enter the command `dmesg` and search for the drive identifier somewhere at the end of the command output. There should be a line that contains "Attached scsi CD-ROM" followed by the identifier we are looking fore. Below is some example output and for this case the identifier is `sr0`.
 
 Example output:
@@ -129,4 +135,12 @@ Next step is to get the `cdrom` group ID on the Raspberry Pi, you get this by en
 * Open the Settings dialog of the Extension Manager
 * Select the CD Entrypoint from the Entrypoints category
 * Open the Docker Install Options and set the cdrom group ID and Optical Drive Path as determined in Step 7 (defaults are probably correct)
+* Perform the Install action
+<br>
+
+> ℹ️ Step 11 is only required if you want to use the Librespot Entrypoint
+
+### Step 11: Install the Librespot Entrypoint extension
+* Open the Settings dialog of the Extension Manager
+* Select the Librespot Entrypoint from the Entrypoints category
 * Perform the Install action
