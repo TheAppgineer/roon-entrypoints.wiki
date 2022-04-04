@@ -44,10 +44,10 @@ The streams currently playing in the network can be viewed by clicking the link 
 <img src="https://raw.githubusercontent.com/wiki/TheAppgineer/roon-entrypoints/images/audio-entrypoint-status.png" alt="Audio Entrypoint status"/>
 
 * Open the Settings of the Audio Entrypoint
-* Set the Sampling Frequency to the required value
+* Set the Format to the required value, the Format is a combination of a sample frequency and bit depth
 <br>
 
-> ℹ️ For digital inputs it is important that the Sampling setting of the extension matches that of the incoming signal (44.1 and 48 kHz are supported), as no sample rate conversion is taking place. The word length of a incoming signal can be 16 or 24 bits, but 24 bits samples will be truncated to 16 bits.
+> ℹ️ For digital inputs it is important that the Format setting of the extension matches that of the incoming signal, as no sample rate conversion is taking place. The bit depth of a incoming signal can be 16 or 24 bits.
 <br>
 
 ### BT entrypoint Usage
